@@ -1,0 +1,18 @@
+From: conda-forge <conda-forge@users.noreply.github.com>
+Subject: [PATCH] Relax the opensearch-protobufs pin
+
+opensearch-py 3.2.0 never imports opensearch_protobufs; the exact pin is
+only reserved for the future gRPC transport and cannot be satisfied on
+conda-forge, which has no 1.2.0 build.
+---
+--- a/setup.py
++++ b/setup.py
+@@ -62,7 +62,7 @@
+     "Events",
+     # License: Apache 2.0
+     # gRPC transport client libraries
+-    "opensearch-protobufs==1.2.0",
++    "opensearch-protobufs>=1.2.0,<2",
+ ]
+ tests_require = [
+     "requests>=2.0.0, <3.0.0",

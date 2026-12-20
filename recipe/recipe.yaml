@@ -1,0 +1,55 @@
+schema_version: 1
+
+context:
+  version: "3.2.0"
+
+package:
+  name: opensearch-py
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/o/opensearch-py/opensearch_py-${{ version }}.tar.gz
+  sha256: f40fb3a295275422df2ad6d9459f667af94472d5a9e567072e9ecf163eb22613
+  patches:
+    # The ==1.2.0 pin is unused in 3.2.0 and conda-forge has no 1.2.0 build
+    - 0001-Relax-the-opensearch-protobufs-pin.patch
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - urllib3 >=1.26.19,<3,!=2.2.0,!=2.2.1
+    - requests >=2.32.0,<3.0.0
+    - python-dateutil
+    - certifi >=2024.07.04
+    - events
+    - opensearch-protobufs >=1.2.0,<2
+
+tests:
+  - python:
+      imports:
+        - opensearchpy
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/opensearch-project/opensearch-py
+  repository: https://github.com/opensearch-project/opensearch-py
+  documentation: https://opensearch.org/docs/latest/clients/python/
+  summary: Python low-level client for OpenSearch
+  license: Apache-2.0
+  license_file: LICENSE.txt
+
+extra:
+  recipe-maintainers:
+    - chrisburr
